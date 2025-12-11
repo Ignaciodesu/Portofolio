@@ -1,0 +1,36 @@
+---
+import { loadHomeData } from "../lib/loadHome";
+import Hero from "../components/Hero.astro";
+
+const bio = loadHomeData();
+---
+
+<Hero
+  name={bio.name}
+  headline={bio.headline}
+  image={bio.profile_image}
+  socials={bio.socials}
+/>
+
+<p style="padding: 20px;">
+  {bio.summary}
+</p>
+---
+import { loadProjects } from "../../lib/loadProjects";
+import ProjectCard from "../../components/ProjectCard.astro";
+
+const it = loadProjects("it-based");
+const nonIt = loadProjects("non-it");
+const hobby = loadProjects("hobby");
+---
+
+<h1>Projects</h1>
+
+<h2>IT Based</h2>
+{it.map(p => <ProjectCard project={p} />)}
+
+<h2>Non-IT</h2>
+{nonIt.map(p => <ProjectCard project={p} />)}
+
+<h2>Hobby</h2>
+{hobby.map(p => <ProjectCard project={p} />)}

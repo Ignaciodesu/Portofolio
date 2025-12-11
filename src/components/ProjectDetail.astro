@@ -1,0 +1,19 @@
+---
+const { project } = Astro.props;
+---
+
+<article>
+  <h1>{project.title}</h1>
+
+  <img src={project.image} alt={project.title} />
+
+  <p>{project.description}</p>
+
+  {project.link && (
+    <a href={project.link}>Kunjungi Project</a>
+  )}
+</article>
+
+<style>
+  img { width: 100%; margin: 20px 0; }
+</style>

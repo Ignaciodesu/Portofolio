@@ -1,0 +1,10 @@
+{
+  "name": "Nama Anda", // ubah
+  "headline": "Profesional Headline Anda", // ubah
+  "summary": "Ringkasan personal branding Anda dalam 3–5 kalimat.", // ubah
+  "profile_image": "/images/profile.jpg", // ganti jika Anda punya foto
+  "socials": {
+    "linkedin": "https://linkedin.com/in/...", // ubah
+    "github": "https://github.com/..." // ubah
+  }
+}

@@ -1,0 +1,11 @@
+---
+import { loadProjects } from "../../lib/loadProjects";
+import ProjectCard from "../../components/ProjectCard.astro";
+
+const { category } = Astro.params;
+const data = loadProjects(category);
+---
+
+<h1>{category} Projects</h1>
+
+{data.map(p => <ProjectCard project={p} />)}

@@ -1,0 +1,19 @@
+---
+const { project } = Astro.props;
+---
+
+<a href={`/projects/${project.category}/${project.slug}`} class="card">
+  <img src={project.image} alt={project.title} />
+  <h3>{project.title}</h3>
+  <p>{project.tags.join(", ")}</p>
+</a>
+
+<style>
+  .card {
+    display: block;
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 10px;
+  }
+  img { width: 100%; border-radius: 6px; }
+</style>

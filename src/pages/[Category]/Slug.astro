@@ -1,0 +1,9 @@
+---
+import { loadProjectBySlug } from "../../../lib/loadProjects";
+import ProjectDetail from "../../../components/ProjectDetail.astro";
+
+const { category, slug } = Astro.params;
+const project = loadProjectBySlug(category, slug);
+---
+
+<ProjectDetail project={project} />
