@@ -1,9 +1,15 @@
 ---
-import { loadProjectBySlug } from "../../../lib/loadProjects";
-import ProjectDetail from "../../../components/ProjectDetail.astro";
+import { readProjects } from "../../lib/store";
 
-const { category, slug } = Astro.params;
-const project = loadProjectBySlug(category, slug);
+const { slug } = Astro.params;
+const project = readProjects().find(p => p.slug === slug);
+
+if (!project) {
+  throw new Error("Project not found");
+}
 ---
 
-<ProjectDetail project={project} />
+<h1>{project.title}</h1>
+<img src={project.image} />
+<p>{project.category}</p>
+<p>{project.description}</p>

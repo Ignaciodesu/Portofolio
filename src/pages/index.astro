@@ -1,36 +1,47 @@
 ---
-import { loadHomeData } from "../lib/loadHome";
-import Hero from "../components/Hero.astro";
-
-const bio = loadHomeData();
 ---
 
-<Hero
-  name={bio.name}
-  headline={bio.headline}
-  image={bio.profile_image}
-  socials={bio.socials}
-/>
+<h1>My Portfolio</h1>
+<p>Personal branding here.</p>
 
-<p style="padding: 20px;">
-  {bio.summary}
-</p>
+<a href="/projects">View Projects</a>
+
+
+<h1>Add Project (Admin)</h1>
+
+<form action="/api/projects/add" method="POST" enctype="multipart/form-data">
+  <input type="password" name="password" placeholder="Admin password" required />
+
+  <input type="text" name="title" placeholder="Project Title" required />
+
+  <textarea name="description" placeholder="Description (500–1000 words)" required></textarea>
+
+  <select name="category" required>
+    <option value="IT">IT</option>
+    <option value="Non-IT">Non-IT</option>
+    <option value="Hobby">Hobby</option>
+  </select>
+
+  <input type="file" name="image" accept="image/*" required />
+
+  <button type="submit">Add Project</button>
+</form>
 ---
-import { loadProjects } from "../../lib/loadProjects";
-import ProjectCard from "../../components/ProjectCard.astro";
-
-const it = loadProjects("it-based");
-const nonIt = loadProjects("non-it");
-const hobby = loadProjects("hobby");
+import { readProjects } from "../../lib/store";
+const projects = readProjects();
 ---
 
 <h1>Projects</h1>
 
-<h2>IT Based</h2>
-{it.map(p => <ProjectCard project={p} />)}
+<ul>
+  {projects.map(p => (
+    <li>
+      <a href={`/projects/${p.slug}`}>
+        <img src={p.image} width="200" />
+        <h3>{p.title}</h3>
+        <p>{p.category}</p>
+      </a>
+    </li>
+  ))}
+</ul>
 
-<h2>Non-IT</h2>
-{nonIt.map(p => <ProjectCard project={p} />)}
-
-<h2>Hobby</h2>
-{hobby.map(p => <ProjectCard project={p} />)}
